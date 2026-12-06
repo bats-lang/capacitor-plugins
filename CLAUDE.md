@@ -239,7 +239,7 @@ attempt, and as the newest it makes the gate pending.
 
 ### The gate
 
-`.github/workflows/review-gate.yml` (bridge's, with the same rules) sets
+`.github/workflows/review-gate.yml` (repository-prototype's template, bridge's source too) sets
 the commit status `adversarial-review` on the pull request's head
 commit: success only for a perfectly formed, unedited approval of the
 current head in the newest attempt by a trusted author, with no standing
@@ -253,10 +253,10 @@ request has it; `review-gate-relay.yml` passes formal reviews and pushes on
 ### review-gate byte-identity
 
 `review-gate.yml` and `review-gate-relay.yml` are byte-identical copies of
-bridge's (the templates of bats-lang/repository-prototype#910). They keep
+repository-prototype's `tools/pin-audit/templates/`, bridge's source too. They keep
 `sha256sum` `68256fdb7883cc13b81ae4979e31ce60d95ea7f3de81fe2259a65f8ef3290ae6`
 and `af010767215278e0d33c7574627b1a70db200ad8adfb6765f8adadcb722d0bf2`. Both are
-listed in `.prettierignore`: bridge's files use double quotes and this
+listed in `.prettierignore`: the templates use double quotes and this
 repository's Prettier requires single quotes, so `prettier --check .` would fail
-on them; keep the entries. A change to either file is made in bridge first and
-copied here byte for byte, never edited in place.
+on them; keep the entries. A change to either file is made in the template first
+and copied here byte for byte, never edited in place.
