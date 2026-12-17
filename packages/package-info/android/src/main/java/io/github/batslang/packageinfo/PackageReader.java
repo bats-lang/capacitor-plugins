@@ -153,8 +153,11 @@ final class PackageReader {
         );
     }
 
+    /** An exception the platform does not document, named by its class, with its message when it has one. */
     private static Failure unexpected(RuntimeException exception) {
-        return new Failure(UNEXPECTED, exception.getClass().getSimpleName() + ": " + exception.getMessage());
+        String name = exception.getClass().getSimpleName();
+        String message = exception.getMessage();
+        return new Failure(UNEXPECTED, message == null ? name : name + ": " + message);
     }
 
     private static final char[] HEX_DIGITS = "0123456789abcdef".toCharArray();

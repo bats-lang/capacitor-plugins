@@ -13,7 +13,7 @@
     "dist/"
   ],
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc && rollup --config rollup.config.mjs && docgen --api PackageInfoPlugin --output-readme README.md --output-json dist/docs.json"
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc && rollup --config rollup.config.mjs && docgen --api PackageInfoPlugin --output-json dist/docs.json"
   },
   "devDependencies": {
     "@capacitor/android": "8.6.2",

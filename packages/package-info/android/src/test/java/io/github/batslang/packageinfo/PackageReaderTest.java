@@ -270,6 +270,12 @@ public class PackageReaderTest {
     }
 
     @Test
+    public void anExceptionWithNoMessageIsNamedByItsClassAlone() {
+        source.thrown = new NullPointerException();
+        assertFailed(appPackageAt(28), PackageReader.UNEXPECTED, "NullPointerException");
+    }
+
+    @Test
     public void noPackageNameIsUnexpected() {
         source.appPackage = signedWith(null, "1.2", new Signing(false, null, List.of(ORIGINAL)));
         assertFailed(appPackageAt(28), PackageReader.UNEXPECTED, "The package info has no package name");
