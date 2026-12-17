@@ -1,0 +1,30 @@
+{
+  "name": "@bats-lang/capacitor-package-info",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The app's package (install and update times, signing certificates) and the WebView's package on Android: PackageManager.getPackageInfo and WebViewCompat.getCurrentWebViewPackage",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc && rollup --config rollup.config.mjs && docgen --api PackageInfoPlugin --output-json dist/docs.json"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2"
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}
