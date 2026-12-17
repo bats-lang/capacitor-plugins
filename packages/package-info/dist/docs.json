@@ -1,0 +1,192 @@
+{
+  "api": {
+    "name": "PackageInfoPlugin",
+    "slug": "packageinfoplugin",
+    "docs": "The app's own package and the WebView's package, as Android's package manager reports them: `getAppPackage` is\n`PackageManager.getPackageInfo` of the app's own package name, `getWebViewPackage` is androidx.webkit's\n`WebViewCompat.getCurrentWebViewPackage`. Android only: in a browser and on iOS each method rejects with Capacitor's\n`UNIMPLEMENTED`.\n\nA time is the platform's `long` in milliseconds since 1970-01-01 UTC (`System.currentTimeMillis()`'s units), written\nas its decimal digits, so no number is rounded.\n\nEach method takes no options: a call given any rejects with `INVALID_OPTIONS`, naming them, before the platform is\nasked.",
+    "tags": [
+      {
+        "text": "0.1.0",
+        "name": "since"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getAppPackage",
+        "signature": "() => Promise<AppPackage>",
+        "parameters": [],
+        "returns": "Promise<AppPackage>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "The app's own package (`PackageManager.getPackageInfo(getPackageName(), flags)`): its name, version name, first\ninstall and last update times, and the SHA-256 of its signing certificates.\n\nThe certificates are read as the platform documents them for the device's API level. On API 28 and later, with\n`GET_SIGNING_CERTIFICATES`, from `PackageInfo.signingInfo`: when `SigningInfo.hasMultipleSigners()`, every\ncertificate of `getApkContentsSigners()`; otherwise the current one, the last of `getSigningCertificateHistory()`\n(the platform orders it from the original certificate to the current one). On API 24 to 27, with `GET_SIGNATURES`,\nevery certificate of `PackageInfo.signatures`.\n\nWith Play App Signing the certificate an app installed from Google Play is signed with is Google's app signing key,\nnot the upload key: the fingerprint is the one Play Console shows as the app signing key certificate.\n\nRejects with `NAME_NOT_FOUND` (the package manager's `NameNotFoundException`, with its message), `UNEXPECTED` (said\nin the message, and only these: an answer with no package name or a blank one; on API 28 and later no `signingInfo`,\nor an empty or absent `getApkContentsSigners()` for multiple signers or `getSigningCertificateHistory()` for one; on\nAPI 24 to 27 empty or absent `signatures`; any exception the platform does not document, named by its class), or\n`INVALID_OPTIONS`.",
+        "complexTypes": [
+          "AppPackage"
+        ],
+        "slug": "getapppackage"
+      },
+      {
+        "name": "getWebViewPackage",
+        "signature": "() => Promise<WebViewPackageAnswer>",
+        "parameters": [],
+        "returns": "Promise<WebViewPackageAnswer>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "The WebView package the app's WebView loads, or would load if it were loaded now\n(`WebViewCompat.getCurrentWebViewPackage`, `WebView.getCurrentWebViewPackage` on API 26 and later): its name,\nversion name and last update time. The answer's `webViewPackage` is `null` when the platform reports none.\n\nRejects with `UNEXPECTED` (said in the message, and only these: a package with no name or a blank one; any exception\nthe platform does not document, named by its class), or `INVALID_OPTIONS`.",
+        "complexTypes": [
+          "WebViewPackageAnswer"
+        ],
+        "slug": "getwebviewpackage"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "AppPackage",
+      "slug": "apppackage",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "packageName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The package name (`PackageInfo.packageName`), the app's application id.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "versionName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The version name (`PackageInfo.versionName`), or `null` when the manifest names none.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "firstInstallTime",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "When the app was first installed (`PackageInfo.firstInstallTime`): milliseconds since 1970-01-01 UTC, as decimal\ndigits.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "lastUpdateTime",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "When the app was last updated (`PackageInfo.lastUpdateTime`): milliseconds since 1970-01-01 UTC, as decimal digits.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "signingCertificatesSha256",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The SHA-256 of each signing certificate (the bytes of its `Signature`, the DER encoding of the X.509 certificate),\nas 64 lowercase hex digits with no separator, in the platform's order: at least one, one for an app with one\nsigner.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "WebViewPackageAnswer",
+      "slug": "webviewpackageanswer",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "webViewPackage",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The WebView package, or `null` when the platform reports none. (A plugin call resolves with an object, never with\n`null` itself.)",
+          "complexTypes": [
+            "WebViewPackage"
+          ],
+          "type": "WebViewPackage"
+        }
+      ]
+    },
+    {
+      "name": "WebViewPackage",
+      "slug": "webviewpackage",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "packageName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The package name (`PackageInfo.packageName`), such as `com.google.android.webview`.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "versionName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The version name (`PackageInfo.versionName`), or `null` when the package names none.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "lastUpdateTime",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "When the WebView package was last updated (`PackageInfo.lastUpdateTime`): milliseconds since 1970-01-01 UTC, as\ndecimal digits.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}
